@@ -1,0 +1,12 @@
+{
+  "name": "device-detector",
+  "version": "1.0.0",
+  "description": "设备检测器 - 使用http-server",
+  "scripts": {
+    "start": "http-server -p 3000 -o -c-1",
+    "dev": "http-server -p 3000 -o -c-1"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

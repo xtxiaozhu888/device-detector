@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设备检测器</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>正在加载设备检测规则...</p>
+        </div>
+
+        <div class="error-box" id="error-box" style="display: none;">
+            <h3>❌ 加载失败</h3>
+            <p id="error-message"></p>
+        </div>
+
+        <div id="content" style="display: none;">
+            <div class="success-box">
+                <p>✅ 设备检测规则加载成功！</p>
+            </div>
+
+            <div class="stats" style="display: none;"> 
+                <div class="stat-item">
+                    <div class="stat-value" id="vendor-count">0</div>
+                    <div class="stat-label">供应商数量</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="os-type">-</div>
+                    <div class="stat-label">操作系统</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="device-type">-</div>
+                    <div class="stat-label">设备类型</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="browser-type">-</div>
+                    <div class="stat-label">浏览器</div>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h2>设备信息</h2>
+                    <div class="info-row">
+                        <div class="info-label">设备型号:</div>
+                        <div class="info-value" id="device-model">-</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">设备类型:</div>
+                        <div class="info-value" id="device-category">-</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">供应商:</div>
+                        <div class="info-value" id="device-vendor">-</div>
+                    </div>
+                </div>
+
+                <div class="info-card platform-card">
+                    <h2>平台信息</h2>
+                    <div class="info-row">
+                        <div class="info-label">操作系统:</div>
+                        <div class="info-value" id="platform-os">-</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">设备类型:</div>
+                        <div class="info-value" id="platform-device">-</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">浏览器:</div>
+                        <div class="info-value" id="platform-browser">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h2>User Agent信息</h2>
+                <div class="info-row">
+                    <div class="info-label">User Agent:</div>
+                    <div class="info-value" id="user-agent"></div>
+                </div>
+            </div>
+
+            <div class="action-buttons" style="display: none;">
+                <button id="reload-btn">重新检测</button>
+                <button id="export-btn">导出结果</button>
+            </div>
+
+            <div class="regex-test" style="display: none;">
+                <h2>UA测试工具</h2>
+                <textarea id="ua-input" placeholder="粘贴User Agent字符串进行测试..."></textarea>
+                <div class="action-buttons">
+                    <button id="test-button">🔍 测试UA</button>
+                    <button id="sample-button">🎲 示例UA</button>
+                    <button id="clear-button">🗑️ 清空</button>
+                </div>
+                
+                <div class="result" id="test-result">
+                    <h3>测试结果</h3>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h4>设备匹配</h4>
+                            <div class="info-row">
+                                <div class="info-label">设备型号:</div>
+                                <div class="info-value" id="matched-device">-</div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label">供应商:</div>
+                                <div class="info-value" id="matched-vendor">-</div>
+                            </div>
+                        </div>
+                        <div class="info-card platform-card">
+                            <h4>平台检测</h4>
+                            <div class="info-row">
+                                <div class="info-label">操作系统:</div>
+                                <div class="info-value" id="matched-os">-</div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-label">设备类型:</div>
+                                <div class="info-value" id="matched-device-type">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/js-yaml.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
